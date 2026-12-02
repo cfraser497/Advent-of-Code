@@ -11,16 +11,21 @@ def solve(file_input):
     for i, waypoint in enumerate(WAYPOINTS):
         waypoints_map[waypoint] = i
 
-    curr, total_distance = START, 0
 
-    for instruction in program:
-        total_distance += (waypoints_map[instruction] - waypoints_map[curr]) % len(WAYPOINTS)
-        if curr == instruction:
-            total_distance += len(WAYPOINTS)
+    def total_distance(program):
+        curr, total_distance = START, 0
+        for instruction in program:
+            total_distance += (waypoints_map[instruction] - waypoints_map[curr]) % len(WAYPOINTS)
+            if curr == instruction:
+                total_distance += len(WAYPOINTS)
+            
+            curr = instruction
+        return total_distance
         
-        curr = instruction
+    waypoints_map[START] = len(waypoints_map)
+    longest_program = sorted(program, key=lambda i: waypoints_map[i], reverse=True)
 
-    part1, part2 = total_distance, 0
+    part1, part2 = total_distance(program), total_distance(longest_program)
     return (part1, part2)
     
 
