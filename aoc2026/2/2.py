@@ -1,8 +1,27 @@
 import argparse
+from collections import defaultdict
+
+WAYPOINTS = "roygbv"
+START = "r"
 
 def solve(file_input):
-    
-    return 0
+    program = file_input[0]
+
+    waypoints_map = defaultdict(int)
+    for i, waypoint in enumerate(WAYPOINTS):
+        waypoints_map[waypoint] = i
+
+    curr, total_distance = START, 0
+
+    for instruction in program:
+        total_distance += (waypoints_map[instruction] - waypoints_map[curr]) % len(WAYPOINTS)
+        if curr == instruction:
+            total_distance += len(WAYPOINTS)
+        
+        curr = instruction
+
+    part1, part2 = total_distance, 0
+    return (part1, part2)
     
 
 def readFile(file):
