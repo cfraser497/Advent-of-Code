@@ -1,8 +1,24 @@
 import argparse
 
-def solve(file_input):
-    
-    return 0
+def solve(m):
+    map_size = len(m)
+
+    squares = 0
+    for row_num, row in enumerate(m):
+        for i in range(len(row)):
+            for j in range(i + 1, len(row)):
+                if m[row_num][i] == '#' and m[row_num][j] == '#':
+                    side_length = j - i
+                    bottom_row = row_num + side_length
+
+                    if bottom_row >= map_size:
+                        # The theoretical square won't fit 
+                        continue
+                    if m[bottom_row][i] == '#' and m[bottom_row][j] == '#':
+                        squares += 1
+
+    part1, part2 = squares, 0
+    return (part1, part2)
     
 
 def readFile(file):
